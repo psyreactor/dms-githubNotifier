@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "./translations.js" as L
 
 PluginComponent {
@@ -304,7 +305,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankSVGIcon {
+            DSVGIcon {
                 source: Qt.resolvedUrl("github.svg")
                 size: Theme.iconSize - 7
                 anchors.verticalCenter: parent.verticalCenter
@@ -334,7 +335,7 @@ PluginComponent {
                 anchors.centerIn: parent
                 spacing: Theme.spacingS
 
-                DankSVGIcon {
+                DSVGIcon {
                     source: Qt.resolvedUrl("github.svg")
                     size: root.iconSize
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -400,14 +401,14 @@ PluginComponent {
                                     onClicked: if (root.profileUrl) root.openUrl(root.profileUrl)
                                 }
 
-                                DankCircularImage {
+                                DCircularImage {
                                     anchors.fill: parent
                                     imageSource: root.avatarUrl
                                     fallbackIcon: ""
                                     border.width: profileArea.containsMouse ? 2 : 0
                                     border.color: Theme.primary
 
-                                    DankSVGIcon {
+                                    DSVGIcon {
                                         source: Qt.resolvedUrl("github.svg")
                                         size: 22
                                         anchors.centerIn: parent
@@ -416,7 +417,7 @@ PluginComponent {
                                     }
                                 }
 
-                                DankRipple {
+                                DRipple {
                                     id: profileRipple
                                     rippleColor: Theme.primary
                                     cornerRadius: 21
@@ -464,16 +465,16 @@ PluginComponent {
                             scale: refreshMa.pressed ? 0.92 : (isHovered ? 1.05 : 1.0)
                             Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
 
-                            DankRipple { id: refreshRip; anchors.fill: parent; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
+                            DRipple { id: refreshRip; anchors.fill: parent; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
 
-                            DankSpinner {
+                            DSpinner {
                                 size: 20
                                 color: Theme.primary
                                 anchors.centerIn: parent
                                 visible: root.isRefreshing
                             }
 
-                            DankIcon {
+                            DIcon {
                                 id: refreshBtnIcon
                                 name: "refresh"
                                 size: 20
@@ -552,7 +553,7 @@ PluginComponent {
                                     anchors.fill: parent
                                     spacing: Theme.spacingXS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "merge_type"
                                         size: 14
                                         color: prHeaderMa.containsMouse ? Theme.primary : Theme.surfaceText
@@ -570,7 +571,7 @@ PluginComponent {
                                         Behavior on color { ColorAnimation { duration: 150 } }
                                     }
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "open_in_new"
                                         size: 14
                                         color: prHeaderMa.containsMouse ? Theme.primary : Theme.surfaceVariantText
@@ -604,7 +605,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "check_circle"
                                         size: 18
                                         color: Theme.surfaceVariantText
@@ -635,7 +636,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingS
 
-                                    DankSpinner {
+                                    DSpinner {
                                         size: 18
                                         color: Theme.primary
                                         Layout.alignment: Qt.AlignVCenter
@@ -746,7 +747,7 @@ PluginComponent {
                                                     }
                                                 }
 
-                                                DankRipple {
+                                                DRipple {
                                                     id: prRip
                                                     anchors.fill: parent
                                                     cornerRadius: prBg.tlrAnim
@@ -762,7 +763,7 @@ PluginComponent {
                                                     anchors.rightMargin: Theme.spacingM
                                                     spacing: Theme.spacingM
 
-                                                    DankIcon {
+                                                    DIcon {
                                                         name: "merge_type"
                                                         size: 18
                                                         color: Theme.primary
@@ -796,7 +797,7 @@ PluginComponent {
                                                         }
                                                     }
 
-                                                    DankIcon {
+                                                    DIcon {
                                                         name: "open_in_new"
                                                         size: 16
                                                         color: Theme.surfaceVariantText
@@ -852,7 +853,7 @@ PluginComponent {
                                     anchors.fill: parent
                                     spacing: Theme.spacingXS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "bug_report"
                                         size: 14
                                         color: issueHeaderMa.containsMouse ? Theme.primary : Theme.surfaceText
@@ -870,7 +871,7 @@ PluginComponent {
                                         Behavior on color { ColorAnimation { duration: 150 } }
                                     }
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "open_in_new"
                                         size: 14
                                         color: issueHeaderMa.containsMouse ? Theme.primary : Theme.surfaceVariantText
@@ -904,7 +905,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "check_circle"
                                         size: 18
                                         color: Theme.surfaceVariantText
@@ -935,7 +936,7 @@ PluginComponent {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingS
 
-                                    DankSpinner {
+                                    DSpinner {
                                         size: 18
                                         color: Theme.primary
                                         Layout.alignment: Qt.AlignVCenter
@@ -1046,7 +1047,7 @@ PluginComponent {
                                                     }
                                                 }
 
-                                                DankRipple {
+                                                DRipple {
                                                     id: issueRip
                                                     anchors.fill: parent
                                                     cornerRadius: issueBg.tlrAnim
@@ -1062,7 +1063,7 @@ PluginComponent {
                                                     anchors.rightMargin: Theme.spacingM
                                                     spacing: Theme.spacingM
 
-                                                    DankIcon {
+                                                    DIcon {
                                                         name: "bug_report"
                                                         size: 18
                                                         color: Theme.secondary
@@ -1096,7 +1097,7 @@ PluginComponent {
                                                         }
                                                     }
 
-                                                    DankIcon {
+                                                    DIcon {
                                                         name: "open_in_new"
                                                         size: 16
                                                         color: Theme.surfaceVariantText
@@ -1147,7 +1148,7 @@ PluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: "info"
                             size: 16
                             color: Theme.primary
