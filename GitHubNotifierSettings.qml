@@ -7,6 +7,7 @@ import qs.Widgets
 import qs.DCommon.Widgets as DCommon
 import qs.Modules.Plugins
 import qs.Services
+import qs.DCommon.Widgets
 import "./translations.js" as L
 
 PluginSettings {
@@ -73,7 +74,7 @@ PluginSettings {
                         width: parent.width
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: "terminal"
                             size: 22
                             color: Theme.primary
@@ -102,7 +103,7 @@ PluginSettings {
                         }
                     }
 
-                    DankTextField {
+                    DTextField {
                         id: ghBinaryField
                         width: parent.width
                         placeholderText: root.tr("ghPlaceholder")
@@ -126,7 +127,7 @@ PluginSettings {
                         width: parent.width
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: "corporate_fare"
                             size: 22
                             color: Theme.primary
@@ -155,7 +156,7 @@ PluginSettings {
                         }
                     }
 
-                    DankTextField {
+                    DTextField {
                         id: orgField
                         width: parent.width
                         placeholderText: "e.g. my-org"
@@ -179,7 +180,7 @@ PluginSettings {
                         width: parent.width
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: "update"
                             size: 22
                             color: Theme.primary
@@ -208,7 +209,7 @@ PluginSettings {
                         }
                     }
 
-                    DankTextField {
+                    DTextField {
                         id: refreshIntervalField
                         width: parent.width
                         placeholderText: "60"
@@ -252,7 +253,7 @@ PluginSettings {
                     width: parent.width
                     spacing: Theme.spacingM
 
-                    DankIcon {
+                    DIcon {
                         name: "merge_type"
                         size: 22
                         color: Theme.primary
@@ -280,7 +281,7 @@ PluginSettings {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         id: showPRsToggle
                         Layout.alignment: Qt.AlignVCenter
                         checked: true
@@ -302,7 +303,7 @@ PluginSettings {
                     width: parent.width
                     spacing: Theme.spacingM
 
-                    DankIcon {
+                    DIcon {
                         name: "bug_report"
                         size: 22
                         color: Theme.primary
@@ -330,7 +331,7 @@ PluginSettings {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         id: showIssuesToggle
                         Layout.alignment: Qt.AlignVCenter
                         checked: true
@@ -364,7 +365,7 @@ PluginSettings {
                         width: parent.width
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: "schedule"
                             size: 22
                             color: Theme.primary
@@ -460,13 +461,13 @@ PluginSettings {
                                 scale: tfItemMa.pressed ? 0.98 : (isHovered ? 1.01 : 1.0)
                                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
 
-                                DankRipple { id: tfRip; anchors.fill: parent; cornerRadius: tfItemBg.tlrAnim; rippleColor: Theme.primary }
+                                DRipple { id: tfRip; anchors.fill: parent; cornerRadius: tfItemBg.tlrAnim; rippleColor: Theme.primary }
 
                                 RowLayout {
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingXS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: modelData.icon
                                         size: 16
                                         color: tfItem.isSelected ? Theme.primary : Theme.surfaceVariantText
@@ -505,7 +506,7 @@ PluginSettings {
 
                     readonly property var choices: [{ value: "auto", label: root.tr("languageAuto") }].concat(L.languages)
 
-                    DankIcon {
+                    DIcon {
                         name: "translate"
                         size: 22
                         color: Theme.primary
